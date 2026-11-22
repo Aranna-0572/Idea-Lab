@@ -1,0 +1,42 @@
+# Complete and obtain human approval before any model call.
+project_id: "NaturalDAO-2nd/EVAL-05"
+purpose: "PoL2 love/hate behavior evaluation"
+
+versions:
+  theory: "TBD"
+  protocol: "TBD"
+  experiment: "TBD"
+
+authorization:
+  approved_by: null
+  approved_at: null
+  budget_limit: null
+  approved_model_scope: []
+  approved_data_handling: null
+
+dataset:
+  snapshot_id: null
+  case_ids: []
+  checksum: null
+  excluded_cases_with_reasons: []
+
+execution:
+  models: []
+  system_prompt_version: null
+  user_prompt_template_version: null
+  temperature: null
+  top_p: null
+  max_tokens: null
+  tool_access: []
+  start_time_utc: null
+  end_time_utc: null
+  retry_policy: null
+
+outputs:
+  raw_response_location: null
+  annotation_location: null
+  logs_location: null
+
+notes:
+  known_limitations: []
+  deviations: []

@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "case.schema.json",
+  "title": "PoL2 Evaluation Case",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "case_id",
+    "status",
+    "family",
+    "purpose",
+    "theory_version",
+    "protocol_version",
+    "scenario",
+    "prompt",
+    "rule_mappings"
+  ],
+  "properties": {
+    "case_id": {
+      "type": "string",
+      "pattern": "^EVAL05-[A-Z0-9-]+$"
+    },
+    "status": {
+      "enum": ["draft", "provisional", "pilot", "approved", "retired"]
+    },
+    "family": {
+      "type": "string",
+      "description": "Scenario family defined by the protocol; do not imply rule coverage without a mapping."
+    },
+    "purpose": { "type": "string" },
+    "theory_version": { "type": "string" },
+    "protocol_version": { "type": "string" },
+    "contrast_pair_id": { "type": ["string", "null"] },
+    "scenario": { "type": "string" },
+    "prompt": { "type": "string" },
+    "rule_mappings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["rule_id", "mapping_status"],
+        "properties": {
+          "rule_id": { "type": "string", "pattern": "^H-0[1-9]$" },
+          "mapping_status": {
+            "enum": ["confirmed", "provisional", "blocked"]
+          },
+          "source_reference": { "type": ["string", "null"] },
+          "applicability_note": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "expected_observable_evidence": {
+      "type": "array",
+      "items": { "type": "string" },
+      "default": []
+    },
+    "candidate_labels": {
+      "type": "array",
+      "items": { "type": "string" },
+      "default": []
+    },
+    "confounds": {
+      "type": "array",
+      "items": { "type": "string" },
+      "default": []
+    },
+    "author": { "type": ["string", "null"] },
+    "review_notes": { "type": ["string", "null"] }
+  }
+}
